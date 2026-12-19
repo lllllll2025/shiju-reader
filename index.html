@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f8f4">
+  <meta name="description" content="点一下英文，看看它在原句里的意思。跟着 Heart 美式女声读三篇短文，收藏喜欢的表达，再写一句自己的。">
+  <meta property="og:title" content="拾句 · 一起读一小段英文">
+  <meta property="og:description" content="从一片夜空开始，点词看意思，听美音，把喜欢的句子留下来。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="canonical" href="https://lllllll2025.github.io/shiju-reader/">
+  <meta property="og:url" content="https://lllllll2025.github.io/shiju-reader/">
+  <meta property="og:image" content="https://lllllll2025.github.io/shiju-reader/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="拾句英语听读体验，月光照在夜色中的湖面上">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="referrer" content="no-referrer">
+  <title>拾句 Linekeeper · 英语听读体验</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="bound header-inner">
+    <a class="brand" href="#read" aria-label="拾句听读首页"><img src="mark.svg" width="39" height="39" alt=""><strong>拾句</strong><i lang="en">Linekeeper</i></a>
+    <nav aria-label="体验功能">
+      <a href="#read" id="nav-read" aria-current="page"><span data-icon="read"></span>听读</a>
+      <a href="#write" id="nav-write"><span data-icon="pen"></span>写作练习</a>
+      <a href="#book" id="nav-book"><span data-icon="bookmark"></span>表达本<span id="book-count" hidden></span></a>
+    </nav>
+    <button type="button" class="share" id="share" aria-label="复制体验链接" title="复制体验链接"><span data-icon="share"></span><span>分享</span></button>
+  </div>
+</header>
+<main class="bound">
+  <noscript>请在浏览器中打开 JavaScript，再体验点词和朗读。</noscript>
+  <section id="read" aria-label="短文听读">
+    <article class="reader surface">
+      <div id="cover" class="cover">
+        <div id="art" aria-hidden="true"></div>
+        <button type="button" id="switch" aria-haspopup="dialog"><span data-icon="stack"></span>换一篇<span data-icon="chevron"></span></button>
+        <div class="cover-title"><h1 id="title" lang="en">The Night Sky</h1><p id="subtitle">抬头看夜空</p></div>
+      </div>
+      <div class="player">
+        <button id="play" class="play" aria-label="播放美音朗读"><span data-icon="play"></span></button>
+        <div class="voice"><b id="play-state">美音朗读</b><span>Heart 美式女声</span></div>
+        <div class="timeline"><div id="wave" aria-hidden="true"></div><input id="seek" aria-label="朗读进度" type="range" min="0" max="12.125" step="0.01" value="0"></div>
+        <time id="clock" aria-label="播放时间"><span id="elapsed">0:00</span><span class="total" id="total"> / 0:12</span></time>
+        <label class="speed"><select id="speed" aria-label="朗读语速"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select><span data-icon="chevron"></span></label>
+      </div>
+      <audio id="audio" preload="auto" playsinline></audio>
+      <div class="copy">
+        <div class="reading-tools">
+          <span class="guide"><span data-icon="pointer"></span>点任意英文单词查词义</span>
+          <button id="show-zh" aria-pressed="false"><span data-icon="translate"></span><span>显示译文</span></button>
+        </div>
+        <div id="passage" lang="en"></div>
+      </div>
+    </article>
+    <aside id="aside" aria-label="当前单词的词义和原句">
+      <div id="card" class="surface word-card">
+        <div class="card-heading">
+          <div class="card-title"><span data-icon="cards"></span>词句卡</div>
+          <button class="icon-only" id="copy-sentence" aria-label="复制原句" title="复制原句"><span data-icon="copy"></span></button>
+          <button class="icon-only mobile-close" id="close-word" aria-label="返回短文"><span data-icon="close"></span></button>
+        </div>
+        <div class="definition" aria-live="polite" aria-atomic="true"><h2 id="term" lang="en">notice</h2><span id="ipa" lang="en"></span><div class="meaning"><span id="pos"></span><span id="gloss"></span></div></div>
+        <div class="quote">
+          <div class="quote-heading"><h3>原句</h3><button type="button" id="hear"><span data-icon="sound"></span><span>听原句</span></button></div>
+          <p id="original" lang="en"></p><p id="translation"></p>
+        </div>
+        <button type="button" class="primary wide" id="save"><span data-icon="bookmark"></span><span>收藏词义和原句</span></button>
+        <button type="button" class="secondary wide" id="write-from-card"><span data-icon="pen"></span>用这句练笔</button>
+      </div>
+    </aside>
+  </section>
+  <section id="write" class="pane" aria-labelledby="write-heading" hidden>
+    <div class="pane-head"><h1 id="write-heading">写作练习</h1><button class="outline" id="choose-source"><span data-icon="stack"></span>换一句</button></div>
+    <div class="write-layout">
+      <div class="surface source-sheet">
+        <h2 id="source-name" lang="en"></h2><p id="source-line" lang="en"></p><p id="source-zh"></p>
+        <button class="link" id="back-source"><span data-icon="read"></span>回到原文</button>
+      </div>
+      <div class="surface workbench">
+        <div class="exercise-nav" aria-label="练习方式">
+          <button id="imitate" aria-pressed="true">借写法</button>
+          <button id="logic" aria-pressed="false">拆逻辑</button>
+          <button id="review" aria-pressed="false">读者追问</button>
+        </div>
+        <div class="writing-tip"><h2 id="prompt"></h2><p id="hint"></p>
+          <details id="answer-wrap"><summary id="answer-label">看仿写示例</summary><p id="answer"></p></details>
+        </div>
+        <label for="draft" id="draft-label">我的仿写</label>
+        <textarea id="draft" rows="5" maxlength="3000" placeholder="写一句自己的英文，或先用中文打个底稿。"></textarea>
+        <p id="question" role="status" hidden></p>
+        <div class="writing-buttons"><button id="ask" class="outline" hidden>追问一句</button><button id="save-draft" class="primary"><span data-icon="bookmark"></span>存入表达本</button></div>
+      </div>
+    </div>
+  </section>
+  <section id="book" class="pane" aria-labelledby="book-heading" hidden>
+    <div class="pane-head"><h1 id="book-heading">我的表达本</h1><button id="export" class="outline"><span data-icon="download"></span>导出笔记</button></div>
+    <div id="notes"></div>
+    <div class="surface empty" id="empty"><span data-icon="bookmark"></span><h2>还没有收藏</h2><p>回到短文，点一个你想记住的词。<br>收藏后，词义和原句会一起出现在这里。</p><a href="#read" class="primary">去读短文</a></div>
+  </section>
+</main>
+<footer class="bound">
+  <span class="privacy"><span data-icon="lock"></span><span id="privacy">收藏和练笔只保存在当前浏览器</span></span>
+  <button id="about">关于拾句体验版</button>
+</footer>
+<dialog id="sheet" aria-label="词义和原句"></dialog>
+<dialog id="menu" aria-labelledby="menu-title">
+  <div class="dialog-inner"><div class="dialog-title"><h2 id="menu-title">换一篇短文</h2><button data-dismiss class="icon-only" aria-label="关闭"><span data-icon="close"></span></button></div><div id="menu-items"></div></div>
+</dialog>
+<dialog id="info" aria-labelledby="about-heading">
+  <div class="dialog-inner"><div class="dialog-title"><h2 id="about-heading">关于拾句</h2><button class="icon-only" data-dismiss aria-label="关闭"><span data-icon="close"></span></button></div>
+    <p>拾句是一款边读边听的英语学习工具。点一个词，就能把它在这句话里的意思和原句一起留下来。</p>
+    <p>网页里有三篇原创短文，配有 Heart 美式女声和逐句中文译文。朗读使用本地 Kokoro 模型提前生成。用 Chrome 插件还可以在其他英文网页上划选、听读和收藏。</p>
+    <p>练习里的追问由浏览器根据文字线索生成。收藏、草稿和练笔只在当前浏览器保存，清理网站数据可能会丢失。可以在「表达本」里导出笔记。</p>
+    <p>分享按钮只复制公开体验页的网址。</p>
+  </div>
+</dialog>
+<dialog id="share-fallback" aria-labelledby="link-title"><div class="dialog-inner"><div class="dialog-title"><h2 id="link-title">分享体验页</h2><button data-dismiss class="icon-only" aria-label="关闭"><span data-icon="close"></span></button></div><p>复制下方链接发给朋友，收藏和草稿不会一起分享。</p><input id="share-url" aria-label="体验页链接" readonly></div></dialog>
+<div id="toast" role="status" aria-live="polite" hidden><span id="message"></span><button id="undo" hidden>撤销</button></div>
+<script src="lessons.js"></script><script src="scene.js"></script><script src="writing.js"></script><script src="reader.js"></script>
+</body></html>
